@@ -30,6 +30,9 @@ namespace PromotionTest
        [SerializeField]private bool isGrounded;
        [SerializeField] private float groundCheckDistance = 0.2f;
        [SerializeField] private LayerMask groundLayer;
+       [Header("Attack Component & Variables")]
+       [SerializeField]private float attackCoolDownTime = 1.5f;
+       [SerializeField]private float NextAttackTime = -999f;
 
        #region Unity Lifecycle
 
@@ -41,8 +44,8 @@ namespace PromotionTest
        {
            GroundCheck();
            animationControl();
+           AttackAction();
        }
-
        private void FixedUpdate()
        {
            MoveAction();
@@ -143,6 +146,24 @@ namespace PromotionTest
            }
        }
 
+       private void AttackAction()
+       {
+           if (inputConnector.attack && isAttackable())
+           {
+               animationController.AniAttack();
+               NextAttackTime = Time.time + attackCoolDownTime;
+           }
+       }
+
+       private bool isAttackable()
+       {
+           if (NextAttackTime <= Time.time) // 다음 공격 타임보다 현재 타임보다 크다면 쿨타임이 지난것.
+           {
+               return true;
+           }
+           Debug.Log("Attack 쿨타임");
+           return false; //아니면 쿨타임중
+       }
        #endregion
 
        #region Gizmos

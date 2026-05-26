@@ -14,17 +14,16 @@ namespace PromotionTest
         [SerializeField] private float heightOffset = 1.5f; // 높이(상하) 셋팅
         [SerializeField] private float minPitch = -30f;
         [SerializeField] private float maxPitch = 60f;
-
+        
         private float yaw;
         private float pitch;
-
+        
+       
         private void Awake()
         {
             setting();
         }
-
       
-
         private void LateUpdate()
         {
             if (inputConnector == null) return;

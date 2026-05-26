@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,7 +18,24 @@ namespace PromotionTest
         [SerializeField] public bool attack;
         //마우스 움직임에 커서를 잠급니다.
         [SerializeField] public bool cursorInputLock = true;
-        
+
+        private void Update()
+        {
+            cursorLock();
+        }
+
+        private void cursorLock()
+        {
+            if (cursorInputLock)
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.None;
+            }
+        }
+
         # region Unity_Input_System
 
         public void OnMove(InputValue value)
@@ -47,6 +65,11 @@ namespace PromotionTest
         {
             InteractInput(value.isPressed);
         }
+
+        public void OnESC(InputValue value)
+        {
+            ESCInput(value.isPressed);
+        }
         # endregion
         
         //인풋 처리
@@ -70,11 +93,17 @@ namespace PromotionTest
         }
         private void AttackInput(bool valueIsPressed)
         {
+            if (!cursorInputLock) cursorInputLock = true;
             attack =  valueIsPressed;
         }
         private void InteractInput(bool valueIsPressed)
         {
             interact = valueIsPressed;
+        }
+
+        private void ESCInput(bool valueIsPressed)
+        {
+            cursorInputLock =  false;
         }
         #endregion
     }

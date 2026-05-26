@@ -10,10 +10,16 @@ namespace PromotionTest
         [SerializeField]private int speedHash;
         [SerializeField]private int jumpHash;
         [SerializeField]private int isGroundHash;
+        [SerializeField]private int attackHash;
+        [SerializeField]private int hitHash;
+        [SerializeField]private int deadHash;
         [Header("애니메이션의 string 값")]
         [SerializeField]private string speed = "Speed";
         [SerializeField]private string jump = "Jump";
         [SerializeField]private string isGround = "isGround";
+        [SerializeField]private string attack = "Attack";
+        [SerializeField]private string hit = "Hit";
+        [SerializeField]private string dead = "Dead";
         private void Awake()
         {
             Setting();
@@ -27,6 +33,9 @@ namespace PromotionTest
             speedHash = Animator.StringToHash(speed);
             jumpHash = Animator.StringToHash(jump);
             isGroundHash = Animator.StringToHash(isGround);
+            attackHash = Animator.StringToHash(attack);
+            hitHash = Animator.StringToHash(hit);
+            deadHash = Animator.StringToHash(dead);
         }
 
         #region ChangeMethod
@@ -36,15 +45,29 @@ namespace PromotionTest
         {
             anim.SetFloat(speedHash, inputSpeed);
         }
-
         public void AniJumpChange(bool inputJump)
         {
             anim.SetBool(jumpHash, inputJump);
         }
-
         public void AniIsGroundChange(bool inputIsGround)
         {
             anim.SetBool(isGroundHash, inputIsGround);
+        }
+        public void AniAttack()
+        {
+            anim.SetTrigger(attackHash);
+        }
+        public void AniHit()
+        {
+            anim.SetTrigger(hitHash);
+        }
+        public void AniDead()
+        {
+            anim.SetTrigger(deadHash);
+        }
+        public void DeadDestroy()
+        {
+            Destroy(gameObject);
         }
         #endregion
     }
